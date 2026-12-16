@@ -1,0 +1,30 @@
+
+def is_anagram(s, t):
+
+    if len(s) != len(t):
+        return False
+
+    count = {}
+
+    # Count each letter in s
+    for char in s:
+        count[char] = count.get(char, 0) + 1
+
+    # Subtract each letter in t
+    for char in t:
+        if char not in count:
+            return False
+
+        count[char] -= 1
+
+    # Check whether all counts are zero
+    for value in count.values():
+        if value != 0:
+            return False
+
+    return True
+
+
+print(is_anagram("anagram", "nagaram"))
+print(is_anagram("rat", "car"))
+
